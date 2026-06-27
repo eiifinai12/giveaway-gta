@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Giveaway GTA VI</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f0f0f;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+
+    input {
+      padding: 10px;
+      margin: 10px;
+      width: 250px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ff0055;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .box {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🎮 Giveaway GTA VI</h1>
+  <p>Regístrate y gana puntos invitando amigos</p>
+
+  <div class="box">
+    <input id="name" placeholder="Tu nombre" /><br/>
+    <input id="tiktok" placeholder="Usuario TikTok" /><br/>
+    <button onclick="register()">Registrarme</button>
+  </div>
+
+  <p id="link"></p>
+
+  <script>
+    const supabaseUrl = https://wpovkrirvyfrknbnyrmm.supabase.co
+    const supabaseKey =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indwb3ZrcmlydnlmcmtuYm55cm1tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MjU3NzgsImV4cCI6MjA5ODAwMTc3OH0.CZRf2GooZbzGq5ONSDsVi4oSqIZtXCtxy3I-gxqy3bQ
+
+    const supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+    async function register() {
+      const name = document.getElementById("name").value;
+      const tiktok = document.getElementById("tiktok").value;
+
+      const referralCode = Math.random().toString(36).substring(2, 10);
+
+      const { data, error } = await supabase
+        .from("participants")
+        .insert([
+          {
+            name: name,
+            tiktok_username: tiktok,
+            referrals: 0
+          }
+        ]);
+
+      if (!error) {
+        document.getElementById("link").innerHTML =
+          "🔥 Tu link de referido: <br><b>" +
+          window.location.href +
+          "?ref=" + referralCode + "</b>";
+      } else {
+        alert("Error al registrar");
+      }
+    }
+  </script>
+
+</body>
+</html>
